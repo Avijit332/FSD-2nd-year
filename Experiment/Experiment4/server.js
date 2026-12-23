@@ -1,14 +1,8 @@
-// A basic GraphQL API using Express + express-graphql
-// Run:  npm install  &&  npm start
-// Open: http://localhost:4000/graphql  (GraphiQL playground)
 
 const express = require("express");
 const { graphqlHTTP } = require("express-graphql");
 const { buildSchema } = require("graphql");
 
-// ---------------------------------------------------------------
-// 1. Fake database (an in-memory array, resets when server restarts)
-// ---------------------------------------------------------------
 let students = [
   { id: "1", name: "Deepak Dhull", branch: "CSE", semester: 3, cgpa: 8.4 },
   { id: "2", name: "Riya Sharma", branch: "CSE-DS", semester: 3, cgpa: 9.1 },
@@ -16,13 +10,6 @@ let students = [
 ];
 let nextId = 4;
 
-// ---------------------------------------------------------------
-// 2. Schema: describes the data and the operations allowed
-//    type     -> shape of an object
-//    Query    -> read data (like GET)
-//    Mutation -> change data (like POST / PUT / DELETE)
-//    "!"      -> field is required (non-null)
-// ---------------------------------------------------------------
 const schema = buildSchema(`
   type Student {
     id: ID!
@@ -46,11 +33,6 @@ const schema = buildSchema(`
   }
 `);
 
-// ---------------------------------------------------------------
-// 3. Resolvers: functions that actually fetch / change the data.
-//    Each name matches a field in Query or Mutation above.
-//    Arguments arrive as the first parameter (an object).
-// ---------------------------------------------------------------
 const root = {
   // ----- Queries -----
   hello: () => "Hello from GraphQL!",
@@ -86,9 +68,6 @@ const root = {
   },
 };
 
-// ---------------------------------------------------------------
-// 4. Express server: one single endpoint, /graphql
-// ---------------------------------------------------------------
 const app = express();
 
 app.use(
